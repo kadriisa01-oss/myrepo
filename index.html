@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Private Universe | Built For You</title>
+  <meta name="description" content="A magical, interactive journey of our memories, love, and growth. Created with love.">
+  
+  <!-- Google Fonts: Montserrat (Modern UI) & Playfair Display / Great Vibes (Romantic Cursive) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CDNs for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Magic Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Background Canvas for Sparkles & Rose Petals -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- 1. Gateway Screen (Loader / Entrance) -->
+  <div id="gateway-screen">
+    <div class="gateway-container">
+      <div class="heart-pulse-wrapper">
+        <div class="pulse-ring ring-1"></div>
+        <div class="pulse-ring ring-2"></div>
+        <button class="gateway-heart-btn" id="enter-btn" aria-label="Enter our universe">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+      </div>
+      <div class="gateway-terminal">
+        <p class="gateway-text" id="gateway-log">Initializing private connection...</p>
+        <span class="gateway-cursor">|</span>
+      </div>
+      <p class="gateway-hint">Click the heart to unlock our universe</p>
+    </div>
+  </div>
+
+  <!-- Music Player floating widget (Revealed after Gateway) -->
+  <div class="music-box hidden" id="music-box">
+    <!-- <div class="music-track-info">
+      <i class="fa-solid fa-compact-disc disc-spin" id="music-disc-icon"></i>
+      <div class="track-details">
+        <span class="track-name">Romantic Symphony</span>
+        <span class="track-status">Paused</span>
+      </div>
+    </div> -->
+    <!-- <div class="music-controls">
+      <button class="music-btn" id="music-toggle" aria-label="Toggle Music">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div> -->
+    <!-- Mini SVG Audio Visualizer -->
+    <!-- <div class="music-visualizer" id="music-visualizer">
+      <span class="bar bar1"></span>
+      <span class="bar bar2"></span>
+      <span class="bar bar3"></span>
+      <span class="bar bar4"></span>
+      <span class="bar bar5"></span>
+    </div> -->
+  </div>
+  
+  <!-- Audio tag (Royalty Free Romantic Piano/Ambient Track) -->
+  <!-- <audio id="bg-audio" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio> -->
+
+  <!-- Main Website Wrapper (Initially Hidden, slides in gracefully) -->
+  <main class="main-wrapper hidden" id="main-wrapper">
+    
+    <!-- HUD Status Indicator -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <span class="hud-connection"><span class="hud-dot pulsing"></span> Connection: Secure</span>
+      </div>
+      <div class="hud-center">
+        <span class="hud-title font-romantic">Our Story</span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-time" id="hud-timer">Days Together: 000</span>
+      </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="hero-sec" id="home">
+      <div class="hero-content">
+        <h2 class="hero-pretitle">Welcome to Our Own</h2>
+        <h1 class="hero-title glitch-text" data-text="Constellation">Constellation</h1>
+        <p class="hero-subtitle">Every coordinate in space, every second in time, led me to you.</p>
+        <button class="glow-btn scroll-to-btn" data-target="timeline">
+          <span>Explore Memories</span>
+          <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Story / Timeline Section -->
+    <section class="timeline-sec" id="timeline">
+      <div class="sec-header">
+        <span class="sec-label">Our Journey</span>
+        <h2 class="sec-title font-romantic">The Chapters of Us</h2>
+        <div class="sec-line"></div>
+      </div>
+      
+      <div class="timeline-container">
+        <!-- Timeline vertical track line -->
+        <div class="timeline-track">
+          <div class="timeline-progress" id="timeline-progress"></div>
+        </div>
+        
+        <!-- Timeline cards container (Loaded dynamically via JS config) -->
+        <div class="timeline-items" id="timeline-items">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Jar of Hearts (Reasons Box) -->
+    <section class="reasons-sec" id="reasons">
+      <div class="sec-header">
+        <span class="sec-label">A Box of Hearts</span>
+        <h2 class="sec-title font-romantic">Reasons Why I Love You</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="reasons-container">
+        <div class="jar-wrapper">
+          <div class="glass-jar" id="glass-jar">
+            <div class="jar-lid"></div>
+            <div class="jar-neck"></div>
+            <div class="jar-body">
+              <!-- Floating floating hearts inside the jar -->
+              <div class="jar-inner-heart h1">❤️</div>
+              <div class="jar-inner-heart h2">💖</div>
+              <div class="jar-inner-heart h3">💝</div>
+              <div class="jar-inner-heart h4">💕</div>
+              <div class="jar-inner-heart h5">💘</div>
+            </div>
+            <div class="jar-reflection"></div>
+          </div>
+          <p class="jar-instruction">Click the Jar to draw a reason</p>
+        </div>
+      </div>
+
+      <!-- Reasons Card Modal Overlay -->
+      <div class="reason-modal" id="reason-modal">
+        <div class="reason-card">
+          <button class="close-modal" id="close-reason" aria-label="Close message">&times;</button>
+          <div class="reason-card-inner">
+            <div class="reason-number">Reason #0</div>
+            <div class="reason-text font-romantic">You make the world feel safe and bright.</div>
+            <div class="reason-deco"><i class="fa-solid fa-heart"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Flower Garden -->
+    <section class="garden-sec" id="garden">
+      <div class="sec-header">
+        <span class="sec-label">Our Digital Oasis</span>
+        <h2 class="sec-title font-romantic">Plant Our Love Garden</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="garden-container">
+        <div class="garden-left">
+          <p class="garden-desc">Every click on the soil below plants a unique glowing neon flower. Click multiple times to grow a field of digital flowers representing our growing affection.</p>
+          <div class="garden-stats">
+            <span>Flowers Planted: <strong id="flower-count">0</strong></span>
+            <button class="clear-garden-btn" id="clear-garden">Clear Garden</button>
+          </div>
+        </div>
+        <div class="garden-canvas-wrapper">
+          <canvas id="garden-canvas"></canvas>
+          <div class="canvas-hint">Click inside this box to grow flowers 🌸</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Unfolding Love Letter & Runaway Question -->
+    <section class="letter-sec" id="letter">
+      <div class="sec-header">
+        <span class="sec-label">A Sealed Message</span>
+        <h2 class="sec-title font-romantic">Just For Your Eyes</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="envelope-wrapper">
+        <!-- The Envelope -->
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          
+          <!-- The Letter Inside -->
+          <div class="letter" id="letter-content">
+            <div class="letter-paper">
+              <h3 class="letter-title font-romantic">My Dearest...</h3>
+              <div class="letter-body">
+                <p id="typed-letter-text"></p>
+              </div>
+              <div class="letter-question">
+                <p class="question-text">Will you go on another beautiful date with me?</p>
+                <div class="question-buttons">
+                  <button class="date-btn yes-btn" id="date-yes">YES! ❤️</button>
+                  <button class="date-btn no-btn" id="date-no">No 😢</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Wax Seal -->
+          <div class="wax-seal" id="wax-seal">
+            <div class="seal-inner">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Success Screen overlay after YES is clicked -->
+      <div class="success-screen hidden" id="success-screen">
+        <div class="success-content">
+          <div class="success-heart-blast"><i class="fa-solid fa-heart"></i></div>
+          <h2 class="font-romantic success-title">I knew you'd say yes!</h2>
+          <p class="success-subtitle">You have made me the happiest person in the universe. ❤️</p>
+          <p class="success-date-picker">Prepare for our next special adventure...</p>
+          <button class="close-success-btn" id="close-success">Go Back to Site</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-bar">
+      <p>Made with absolute love & pixels by Isa &bull; 2026</p>
+    </footer>
+
+  </main>
+
+  <!-- Configuration and script loading -->
+  <script src="script.js"></script>
+</body>
+</html>
